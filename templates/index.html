@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Sales Content Library{% endblock %}
+{% block content %}
+  <section class="panel">
+    <h2>Sales Content Library</h2>
+    <form class="filters" method="get" action="{{ url_for('list_content') }}">
+      <label>
+        Search
+        <input type="text" name="q" placeholder="Search title, summary, body" value="{{ filters.q }}">
+      </label>
+      <label>
+        Type
+        <select name="content_type">
+          <option value="">All</option>
+          {% for t in content_types %}
+            <option value="{{ t }}" {% if filters.content_type == t %}selected{% endif %}>{{ t.replace('_', ' ') }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Status
+        <select name="status">
+          <option value="">All</option>
+          {% for s in content_statuses %}
+            <option value="{{ s }}" {% if filters.status == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>
+        Tag
+        <select name="tag">
+          <option value="">Any</option>
+          {% for tag in all_tags %}
+            <option value="{{ tag }}" {% if filters.tag == tag %}selected{% endif %}>{{ tag }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="btn btn-primary" type="submit">Apply</button>
+      <a class="btn" href="{{ url_for('list_content') }}">Reset</a>
+    </form>
+  </section>
+
+  <section class="panel">
+    {% if items %}
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Owner</th>
+            <th>Tags</th>
+            <th>Updated</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td><a href="{{ url_for('content_detail', content_id=item.id) }}">{{ item.title }}</a></td>
+              <td>{{ item.content_type.replace('_', ' ') }}</td>
+              <td><span class="status status-{{ item.status }}">{{ item.status }}</span></td>
+              <td>{{ item.owner or "-" }}</td>
+              <td>
+                {% if item.tags %}
+                  {% for tag in item.tags %}
+                    <span class="tag">{{ tag }}</span>
+                  {% endfor %}
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td>{{ item.updated_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>No content found yet. Start by creating your first proof point or battle card.</p>
+      <a class="btn btn-primary" href="{{ url_for('new_content_form') }}">Create Content</a>
+    {% endif %}
+  </section>
+{% endblock %}

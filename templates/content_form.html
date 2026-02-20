@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+  <section class="panel">
+    <h2>{{ page_title }}</h2>
+    <form class="content-form" method="post" action="{{ action_url }}">
+      <div class="grid two-col">
+        <label>
+          Type *
+          <select name="content_type" required>
+            {% for t in content_types %}
+              <option value="{{ t }}" {% if item.content_type == t %}selected{% endif %}>{{ t.replace('_', ' ') }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>
+          Status *
+          <select name="status" required>
+            {% for s in content_statuses %}
+              <option value="{{ s }}" {% if item.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Title *
+        <input type="text" name="title" value="{{ item.title }}" required>
+      </label>
+
+      <label>
+        Summary
+        <textarea name="summary" rows="3">{{ item.summary }}</textarea>
+      </label>
+
+      <label>
+        Main Content
+        <textarea name="body" rows="10">{{ item.body }}</textarea>
+      </label>
+
+      <div class="grid three-col">
+        <label>
+          Persona
+          <input type="text" name="persona" value="{{ item.persona }}">
+        </label>
+        <label>
+          Competitor
+          <input type="text" name="competitor" value="{{ item.competitor }}">
+        </label>
+        <label>
+          Sales Stage
+          <input type="text" name="sales_stage" value="{{ item.sales_stage }}">
+        </label>
+      </div>
+
+      <div class="grid two-col">
+        <label>
+          Owner
+          <input type="text" name="owner" value="{{ item.owner }}">
+        </label>
+        <label>
+          Source URL
+          <input type="url" name="source_url" value="{{ item.source_url }}">
+        </label>
+      </div>
+
+      <label>
+        Tags (comma separated)
+        <input type="text" name="tags" value="{{ item.tags }}">
+      </label>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">{{ submit_label }}</button>
+        <a class="btn" href="{{ url_for('list_content') }}">Cancel</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}
