@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+  --radius: 0.75rem;
+  --color-bg: 222 47% 11%;
+  --color-panel: 222 46% 14%;
+  --color-panel-soft: 220 40% 18%;
+  --color-border: 216 32% 24%;
+  --color-text: 220 25% 92%;
+  --color-muted: 218 17% 68%;
+  --color-brand: 216 100% 50%;
+  --color-brand-soft: 216 70% 58%;
+  --status-done: 155 70% 45%;
+  --status-working: 216 100% 50%;
+  --status-stuck: 0 72% 55%;
+  --status-pending: 38 95% 55%;
+  --status-default: 210 15% 70%;
+  --priority-critical: 0 72% 55%;
+  --priority-high: 28 95% 56%;
+  --priority-medium: 216 100% 50%;
+  --priority-low: 210 15% 70%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: hsl(var(--color-text));
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(1300px circle at 10% -10%, hsla(216, 100%, 50%, 0.2), transparent 45%),
+    linear-gradient(180deg, hsl(var(--color-bg)), hsl(222 44% 9%));
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.glass {
+  backdrop-filter: blur(8px);
+  background: hsla(222, 46%, 14%, 0.8);
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--color-brand));
+  outline-offset: 2px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.panel {
+  border: 1px solid hsla(216, 32%, 24%, 0.9);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, hsla(222, 46%, 14%, 0.95), hsla(223, 43%, 12%, 0.95));
+}
+
+.surface-hover {
+  transition: all 160ms ease;
+}
+
+.surface-hover:hover {
+  transform: translateY(-1px);
+  border-color: hsla(216, 100%, 50%, 0.5);
+}
+
+@keyframes ganttSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, -50%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+.gantt-enter {
+  opacity: 0;
+  animation: ganttSlideIn 360ms ease forwards;
+}
